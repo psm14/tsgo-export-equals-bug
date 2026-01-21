@@ -1,0 +1,18 @@
+{
+  "name": "tsgo-export-equals-bug",
+  "version": "1.0.0",
+  "description": "Minimal reproduction of tsgo bug with 'export =' and named imports",
+  "main": "dist/index.js",
+  "scripts": {
+    "build:tsc": "tsc --outDir dist-tsc",
+    "build:tsgo": "tsgo --outDir dist-tsgo",
+    "clean": "rm -rf dist-tsc dist-tsgo",
+    "test:tsc": "node dist-tsc/src/index.js",
+    "test:tsgo": "node dist-tsgo/src/index.js",
+    "compare": "echo '=== TSC output ===' && cat dist-tsc/src/example/index.js && echo '\n=== TSGO output ===' && cat dist-tsgo/src/example/index.js"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "^7.0.0-dev.20260120.1",
+    "typescript": "^5.7.0"
+  }
+}
